@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe AI 🤖 | Hybrid Agent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="stars2"></div>
+    <div class="stars3"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">🤖</div>
+                <div class="logo-text">
+                    <h1>TIC-TAC-TOE AI</h1>
+                    <p class="subtitle">Hybrid Q-Learning + DQN Agent</p>
+                </div>
+            </div>
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-label">Win Rate</span>
+                    <span class="stat-value" id="win-rate">0%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Games</span>
+                    <span class="stat-value" id="games-played">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Status</span>
+                    <span class="stat-value status-indicator" id="connection-status">
+                        <span class="dot"></span> OFFLINE
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <main class="game-container">
+            <div class="game-info">
+                <div class="info-panel">
+                    <h2>🎮 Game Settings</h2>
+                    <div class="difficulty-selector">
+                        <label for="difficulty">AI Difficulty:</label>
+                        <select id="difficulty" class="neon-select">
+                            <option value="easy">🟢 Easy (Random)</option>
+                            <option value="medium">🟡 Medium (50/50)</option>
+                            <option value="hard" selected>🔴 Hard (Optimal)</option>
+                        </select>
+                    </div>
+                    <button id="new-game-btn" class="btn-neon btn-primary">
+                        <span class="btn-content">
+                            <span class="btn-icon">🎲</span>
+                            <span class="btn-text">NEW GAME</span>
+                        </span>
+                    </button>
+                </div>
+
+                <div class="info-panel">
+                    <h2>📊 Current Match</h2>
+                    <div class="turn-indicator">
+                        <div class="turn-item" id="ai-turn">
+                            <span class="turn-icon">❌</span>
+                            <span class="turn-label">AI (X)</span>
+                        </div>
+                        <div class="turn-vs">VS</div>
+                        <div class="turn-item active" id="player-turn">
+                            <span class="turn-icon">⭕</span>
+                            <span class="turn-label">YOU (O)</span>
+                        </div>
+                    </div>
+                    <div id="game-message" class="game-message">
+                        Select difficulty and start a new game!
+                    </div>
+                </div>
+
+                <div class="info-panel">
+                    <h2>🏆 Session Stats</h2>
+                    <div class="session-stats">
+                        <div class="stat-row">
+                            <span class="stat-row-label">Wins</span>
+                            <span class="stat-row-value" id="player-wins">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-row-label">Losses</span>
+                            <span class="stat-row-value" id="player-losses">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-row-label">Draws</span>
+                            <span class="stat-row-value" id="player-draws">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="board-wrapper">
+                <div class="board-glow"></div>
+                <div id="game-board" class="board">
+                    <div class="cell" data-index="0"></div>
+                    <div class="cell" data-index="1"></div>
+                    <div class="cell" data-index="2"></div>
+                    <div class="cell" data-index="3"></div>
+                    <div class="cell" data-index="4"></div>
+                    <div class="cell" data-index="5"></div>
+                    <div class="cell" data-index="6"></div>
+                    <div class="cell" data-index="7"></div>
+                    <div class="cell" data-index="8"></div>
+                </div>
+                <div id="win-line" class="win-line"></div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by Hybrid Q-Learning + Deep Q-Network | 95.1% Win Rate vs Random Player</p>
+            <div class="tech-stack">
+                <span class="tech-badge">TensorFlow</span>
+                <span class="tech-badge">Flask</span>
+                <span class="tech-badge">Socket.IO</span>
+                <span class="tech-badge">Reinforcement Learning</span>
+            </div>
+        </footer>
+    </div>
+
+    <div id="game-over-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon" id="modal-icon">🎉</div>
+            <h2 id="modal-title">Game Over!</h2>
+            <p id="modal-message">Result message</p>
+            <button id="play-again-btn" class="btn-neon btn-primary">
+                <span class="btn-content">
+                    <span class="btn-icon">🔄</span>
+                    <span class="btn-text">PLAY AGAIN</span>
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>

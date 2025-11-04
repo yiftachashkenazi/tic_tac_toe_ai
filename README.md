@@ -42,10 +42,35 @@ This project demonstrates advanced reinforcement learning techniques by implemen
 
 ### Prerequisites
 ```bash
-pip install tensorflow numpy tqdm
+pip install -r requirements.txt
 ```
 
-### Quick Start
+### Quick Start - Web Interface 🌐 (Recommended!)
+
+**Play in your browser with a stunning cyberpunk UI!**
+
+1. **Start the web server**:
+   ```bash
+   # Option 1: Using the launch script
+   ./play_online.sh
+
+   # Option 2: Using Python directly
+   python3 play_online.py
+   ```
+
+2. **Open your browser** and navigate to:
+   ```
+   http://localhost:5000
+   ```
+
+3. **Enjoy the game!**
+   - 🎨 Cyberpunk-themed neon UI with animations
+   - ⚡ Real-time gameplay with WebSocket support
+   - 🎮 Three difficulty levels: Easy, Medium, Hard
+   - 📊 Live statistics and session tracking
+   - 🏆 Game history and win rate tracking
+
+### Alternative - Command Line Interface
 
 **Option 1: Use Pre-trained Model (Recommended)**
 The project includes a pre-trained hybrid agent (`hybrid_agent_optimized.keras`) that achieves >97% win rate against random players. This model is ready to use immediately!
@@ -135,13 +160,24 @@ Enter numbers 1-9 to make your move!
 ## 📁 Project Structure
 
 ```
-tic_tac_toe_ai_portfolio/
+tic_tac_toe_ai/
 ├── README.md                 # This file
 ├── requirements.txt          # Dependencies
+├── play_online.py            # Web server launcher
+├── play_online.sh            # Unix launcher script
 ├── src/
 │   ├── train_hybrid_agent.py # Training script
-│   ├── play_against_ai.py    # Interactive game
+│   ├── play_against_ai.py    # CLI interactive game
+│   ├── web_server.py         # Flask web server
 │   └── environment.py        # Game environment
+├── web/
+│   ├── templates/
+│   │   └── index.html        # Web UI template
+│   └── static/
+│       ├── css/
+│       │   └── style.css     # Cyberpunk styling
+│       └── js/
+│           └── game.js       # Game controller
 ├── tests/
 │   └── test_agent.py         # Performance testing
 ├── models/
